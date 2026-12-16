@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage Service Club — автосервис в Климовске</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#d9ad45;--gl:#ffe6a3;--bg:#000;--p:#131009;--t:#f3ecdc;--m:#a89f8b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--t);font:16px/1.65 Manrope,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.2}
+h2{font-size:clamp(26px,4vw,42px);margin-bottom:36px}
+a{color:inherit;text-decoration:none}
+section{max-width:1100px;margin:auto;padding:90px 20px}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:center;flex-wrap:wrap;gap:18px;padding:16px;background:linear-gradient(#000e,#0000)}
+.b{display:inline-block;padding:10px 20px;border-radius:40px;background:#17130a;font:600 14px Manrope,sans-serif;color:var(--t);border:0;cursor:pointer;outline:2px solid transparent;outline-offset:3px;transition:transform .25s,outline-color .25s}
+.b:hover,.b:focus-visible{transform:scale(1.06);outline-color:var(--g)}
+.gold{background:linear-gradient(110deg,var(--g),var(--gl),var(--g));color:#000}
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:52vh 20px 60px}
+.photo{position:absolute;inset:0 0 25%;background:radial-gradient(circle at 50% 40%,#4a3a14,#000 70%);-webkit-mask:linear-gradient(#000 40%,#0000);mask:linear-gradient(#000 40%,#0000);animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}}
+.hero>div:last-child{position:relative}
+.logo{width:150px;filter:drop-shadow(0 0 22px #d9ad4566)}
+h1{font-size:clamp(34px,7vw,76px);font-weight:800;margin:16px 0;background:linear-gradient(100deg,var(--g) 30%,#fff6d5 50%,var(--g) 70%);background-size:250%;-webkit-background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--p);border:1px solid #d9ad4533;border-radius:20px;padding:26px}
+.card h3{font-size:17px;margin:14px 0 8px}
+.card p{color:var(--m)}
+.srv{position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.srv:before{content:"";position:absolute;inset:0;background:radial-gradient(220px at var(--x,50%) var(--y,0),#d9ad4530,#0000);pointer-events:none}
+.srv:hover{transform:translateY(-6px);border-color:var(--g)}
+.srv svg{width:72px;height:72px;fill:none;stroke:var(--g);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.srv svg *{stroke-dasharray:100;animation:draw 4s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:100}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+.price{display:block;margin-top:14px;font:500 18px Unbounded,sans-serif;color:var(--gl)}
+.lamp{position:relative;border-radius:24px;overflow:hidden;background:#0b0905;border:1px solid #d9ad4544;cursor:crosshair;touch-action:none}
+.lamp svg{display:block;width:100%}
+.lamp .new{position:absolute;inset:0;background:#171103;clip-path:circle(var(--r,90px) at var(--x,30%) var(--y,55%))}
+.road{position:relative;padding-left:70px;max-width:720px}
+.road:before,.fill{content:"";position:absolute;left:21px;top:0;bottom:0;width:3px;background:#2a2414}
+.fill{background:var(--g);bottom:auto;height:0;box-shadow:0 0 18px var(--g)}
+.step{position:relative;margin-bottom:22px;opacity:.35;transform:translateX(30px);transition:.6s}
+.step.on{opacity:1;transform:none}
+.step i{position:absolute;left:-70px;top:22px;width:45px;height:45px;border-radius:50%;background:#000;border:2px solid var(--g);display:grid;place-items:center;font:800 15px Unbounded,sans-serif;font-style:normal;color:var(--g)}
+.step.on i{background:var(--g);color:#000}
+.stars{color:var(--g);letter-spacing:3px}
+.card small{display:block;margin-top:14px;color:var(--gl)}
+.more{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .8s ease,opacity .6s,visibility .8s}
+.more.open{grid-template-rows:1fr;opacity:1;visibility:visible}
+.more>div{overflow:hidden;min-height:0}
+.more .grid{padding-top:20px}
+.center{text-align:center;margin-top:30px}
+#close{position:fixed;left:50%;bottom:22px;z-index:30;translate:-50% 150px;visibility:hidden;transition:translate .5s,visibility .5s,transform .25s,outline-color .25s;box-shadow:0 8px 30px #000}
+#close.show{translate:-50% 0;visibility:visible}
+iframe{width:100%;height:100%;min-height:360px;border:0;border-radius:20px}
+footer{text-align:center;color:var(--m);padding:30px 20px 100px;font-size:13px}
+.rv{opacity:0;transform:translateY(40px);transition:.8s}.rv.in{opacity:1;transform:none}
+#load{position:fixed;inset:0;z-index:99;background:#000;display:grid;place-content:center;text-align:center;transition:opacity .6s,visibility .6s}
+#load.done{opacity:0;visibility:hidden}
+#load svg{width:240px}
+#load b{font:800 30px Unbounded,sans-serif;color:var(--g)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.srv svg *{stroke-dasharray:none}}
+[hidden]{display:none!important}
+.outline{position:absolute;top:76px;left:50%;translate:-50% 0;width:min(760px,94%);height:calc(52vh - 76px);fill:none;stroke:#ffd75e;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px #d9ad45)}
+.lines path{stroke-dasharray:100;animation:trace 2.6s 1.8s ease-in-out both}
+@keyframes trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.eyes{animation:eyes 3s 4s ease-in-out infinite both}
+@keyframes eyes{0%,100%{fill:#ffe6a322}50%{fill:#ffe6a3cc}}
+.srv{display:flex;flex-direction:column}.srv .price{margin-top:auto;padding-top:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.side{position:sticky;top:110px}.side p{color:var(--m);margin:8px 0 18px}
+@media(max-width:850px){.split{grid-template-columns:1fr}.side{position:static}}
+</style>
+</head>
+<body>
+<div id="load">
+ <svg viewBox="0 0 200 150" aria-hidden="true">
+  <path d="M30 130A80 80 0 1 1 170 130" fill="none" stroke="#2a2414" stroke-width="10"/>
+  <path id="arc" d="M30 130A80 80 0 1 1 170 130" fill="none" stroke="#d9ad45" stroke-width="10" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+  <path d="M30 130A80 80 0 1 1 170 130" fill="none" stroke="#000" stroke-width="12" pathLength="100" stroke-dasharray=".6 9.4"/>
+  <path id="needle" d="M97 91L100 25L103 91Z" fill="#ffe6a3"/>
+  <circle cx="100" cy="91" r="9" fill="#d9ad45"/>
+ </svg>
+ <p>Заводим мотор</p><b id="pc">0%</b>
+</div>
+
+<header>
+ <a class="b" href="#about">О нас</a><a class="b" href="#services">Услуги</a><a class="b" href="#steps">Как работаем</a><a class="b" href="#reviews">Отзывы</a><a class="b gold" href="#contacts">Контакты</a>
+</header>
+
+<div class="hero">
+ <div class="photo"></div>
+ <svg class="outline" viewBox="0 0 600 310" aria-hidden="true">
+<g class="lines">
+<path pathLength="100" d="M40 92H158M442 92H560M40 80V114M560 80V114M140 92L150 132M460 92L450 132"/>
+<path pathLength="100" d="M160 130L205 62Q215 50 240 48H360Q385 50 395 62L440 130M185 124L220 68Q300 58 380 68L415 124Z"/>
+<path pathLength="100" d="M162 126L112 116L102 134L150 144M438 126L488 116L498 134L450 144"/>
+<path pathLength="100" d="M160 130Q105 142 75 180Q55 205 55 240V262Q60 276 90 276H510Q540 276 545 262V240Q545 205 525 180Q495 142 440 130Q300 118 160 130"/>
+<path pathLength="100" d="M195 128L222 184M405 128L378 184M222 184Q300 176 378 184"/>
+<path pathLength="100" d="M225 200H375L358 224H242ZM190 240H410L388 266H212ZM80 228L150 240L138 266H90ZM520 228L450 240L462 266H510Z"/>
+<path pathLength="100" d="M70 286H530M70 276V298H118V278M530 276V298H482V278"/>
+</g>
+<g class="eyes"><path d="M88 180L205 198L188 216L104 208ZM512 180L395 198L412 216L496 208Z"/><path d="M110 192L135 202L170 204M490 192L465 202L430 204"/></g>
+</svg>
+ <div>
+  <svg class="logo" viewBox="0 0 200 220" role="img" aria-label="Эмблема GSC">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9c7526"/><stop offset=".5" stop-color="#fff0b8"/><stop offset="1" stop-color="#b98d30"/></linearGradient></defs>
+<path d="M100 6L188 56V164L100 214L12 164V56Z" fill="#000c" stroke="url(#lg)" stroke-width="5"/>
+<path d="M100 20L176 63V157L100 200L24 157V63Z" fill="none" stroke="url(#lg)" stroke-width="1.5"/>
+<text x="100" y="126" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="48" fill="url(#lg)">GSC</text>
+<path d="M50 146Q100 132 150 146M70 162Q100 154 130 162" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/></svg>
+  <h1>Garage Service Club</h1>
+  <p>Автотехцентр в Климовске: кузовной ремонт, антикоррозийная обработка и обслуживание автомобиля.<br><span class="stars">★★★★★</span> 4.8 на Яндекс Картах</p>
+  <div class="row"><a class="b gold" href="tel:+79672107788">Позвонить +7 967 210-77-88</a><a class="b" href="https://wa.me/79672107788">Написать в WhatsApp</a></div>
+ </div>
+</div>
+
+<section id="about" class="rv">
+ <h2>О нас</h2>
+ <div class="grid">
+  <p style="font-size:19px">Garage Service Club — автотехцентр в микрорайоне Климовск. Здесь восстанавливают кузов после вмятин и царапин, красят, защищают днище от ржавчины и ремонтируют технику, включая двигатель.</p>
+  <p style="color:var(--m);font-size:19px">Клиенты чаще всего называют мастера Вячеслава: в отзывах пишут, что он соблюдает технологию, не навязывает лишних работ и возвращается к деталям, о которых его даже не просили.</p>
+ </div>
+</section>
+
+<section id="services"><h2>Услуги и цены</h2><div class="grid" id="srv"></div></section>
+
+
+
+<section id="steps"><h2>Как мы работаем</h2><div class="split"><div class="road" id="road"><div class="fill" id="fill"></div></div>
+<aside class="side"><h3>Посветите на кузов</h3><p>Ведите курсором или пальцем: там, где свет, машина уже после нашей работы.</p>
+<div class="lamp" id="lamp">
+  <svg viewBox="0 0 800 340" role="img" aria-label="Автомобиль до ремонта">
+   <g id="car"><path d="M60 240V190Q70 165 150 158L260 90Q275 80 300 80H480Q510 80 535 100L610 158Q730 170 742 200V240H665A65 65 0 0 0 535 240H265A65 65 0 0 0 135 240Z" fill="#3a3732" stroke="#6b665c" stroke-width="3"/><path d="M200 155L280 100H380V155ZM400 100H485L560 155H400Z" fill="#111"/><g fill="#0a0a0a" stroke="#777" stroke-width="10"><circle cx="200" cy="245" r="48"/><circle cx="600" cy="245" r="48"/></g></g>
+   <path d="M300 180l50 35M320 175l45 30M450 200q20-20 40 5t40-8M90 200l40 22" stroke="#999" stroke-width="3" fill="none"/>
+   <g fill="#7a4a2a"><ellipse cx="690" cy="215" rx="24" ry="12"/><ellipse cx="420" cy="232" rx="40" ry="6"/></g>
+  </svg>
+  <div class="new"><svg viewBox="0 0 800 340" aria-hidden="true">
+   <defs><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".45" stop-color="#d9ad45"/><stop offset="1" stop-color="#6d4f12"/></linearGradient></defs>
+   <path d="M60 240V190Q70 165 150 158L260 90Q275 80 300 80H480Q510 80 535 100L610 158Q730 170 742 200V240H665A65 65 0 0 0 535 240H265A65 65 0 0 0 135 240Z" fill="url(#au)"/><path d="M200 155L280 100H380V155ZM400 100H485L560 155H400Z" fill="#1d2830"/><path d="M110 180Q400 160 700 188" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><g fill="#050505" stroke="#ffe6a3" stroke-width="10"><circle cx="200" cy="245" r="48"/><circle cx="600" cy="245" r="48"/></g>
+  </svg></div>
+ </div>
+</aside></div></section>
+
+
+
+<section id="reviews">
+ <h2>Отзывы клиентов</h2>
+ <div class="grid" id="top"></div>
+ <div class="more" id="more"><div><div class="grid" id="rest"></div></div></div>
+ <div class="center"><button class="b gold" id="open" aria-expanded="false">Показать все отзывы</button></div>
+</section>
+<button class="b gold" id="close">Закрыть все отзывы ✕</button>
+
+<section id="contacts" class="rv">
+ <h2>Контакты</h2>
+ <div class="grid">
+  <div class="card"><h3>Адрес</h3><p>Московская область, Подольск, микрорайон Климовск, Индустриальная улица, 4</p><h3>Телефон</h3><p><a href="tel:+79672107788">+7 967 210-77-88</a></p>
+   <div class="row" style="justify-content:flex-start"><a class="b gold" target="_blank" rel="noopener" href="https://yandex.ru/maps/?rtext=~55.370395,37.523393&rtt=auto">Построить маршрут</a><a class="b" href="https://wa.me/79672107788">WhatsApp</a></div></div>
+  <iframe title="Карта проезда" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=37.523393%2C55.370395&z=16&pt=37.523393%2C55.370395%2Cpm2ywm"></iframe>
+ </div>
+</section>
+<footer>Барбарич Вячеслав Юрьевич, ИНН 644308806025</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const S=[
+['Капитальный ремонт двигателя','Расточка поршневой группы, шлифовка поверхности блока, ремонт и шлифовка ГБЦ. Пример: Suzuki SX4.','175 000 ₽','<path d="M16 24h8v-8h18v8h8l6 8h4v14h-8l-6 6H24l-8-10H6V30h10z"/>'],
+['Капот и бампер: ремонт и окрас','Рихтовка и окрас капота, сварка и окрас бампера, сборка.','70 000 ₽','<path d="M6 44V34l10-3 10-13h20l12 13 8 3v10H6M18 46a5 5 0 1 0 .1 0M48 46a5 5 0 1 0 .1 0"/>'],
+['Антикоррозийная обработка','Днище, арки, скрытые полости, пороги, двери, крышка багажника, капот.','20 000 ₽','<path d="M32 6l22 9v16c0 14-10 22-22 27C20 53 10 45 10 31V15zM22 32l7 7 14-15"/>'],
+['Окрас двери с ремонтом вмятины','Ремонт вмятины, грунтование, окрас.','22 000 ₽','<path d="M10 22h28v14H24l-4 22h-9l4-22h-5zM46 20l12-6M46 29h14M46 37l12 7"/>'],
+['Окрас двери со споттером','Удаление вмятины споттером, полный окрас детали.','20 000 ₽','<path d="M10 22h28v14H24l-4 22h-9l4-22h-5zM46 20l12-6M46 29h14M46 37l12 7"/>'],
+['Окрас капота','Покраска капота.','20 000 ₽','<path d="M10 22h28v14H24l-4 22h-9l4-22h-5zM46 20l12-6M46 29h14M46 37l12 7"/>'],
+['Ремонт и окрас бампера','Ремонт трещины и полный окрас бампера.','15 000 ₽ за 1 шт.','<path d="M8 22q24-10 48 0v18q-24 10-48 0zM18 34h28"/>'],
+['Окрас крышки багажника','Покраска крышки багажника.','15 000 ₽','<path d="M6 44V34l10-3 10-13h20l12 13 8 3v10H6M18 46a5 5 0 1 0 .1 0M48 46a5 5 0 1 0 .1 0"/>'],
+['Полировка фар','Снятие старого покрытия, нанесение лака, полировка.','3 000 ₽','<path d="M28 14C4 16 4 48 28 50zM38 20h18M38 32h20M38 44h18"/>']];
+$('srv').innerHTML=S.map(s=>`<article class="card srv rv"><svg viewBox="0 0 64 64">${s[3].replace(/<path/g,'<path pathLength="100"')}</svg><h3>${s[0]}</h3><p>${s[1]}</p><span class="price">${s[2]}</span></article>`).join('');
+$('road').insertAdjacentHTML('beforeend',[['Звонок или сообщение','Расскажите, что случилось с машиной.'],['Осмотр','Мастер смотрит автомобиль и объясняет, что нужно сделать.'],['Согласование','Заранее обсуждаем стоимость и сроки.'],['Работа','Ремонтируем по технологии, без навязанных услуг.'],['Выдача','Показываем результат и отдаём ключи.']].map((s,i)=>`<div class="step card"><i>${i+1}</i><h3 style="margin-top:0">${s[0]}</h3><p>${s[1]}</p></div>`).join(''));
+const R=[
+['Антон Ляпичев','30 сентября','Крайне редко оставляю отзывы, но в этот раз решил поделиться своим опытом. Обслуживаю автомобили у Вячеслава не впервые: обращался с Toyota и двумя Mercedes. Результатом полностью доволен — все работы выполнены качественно и в срок. Особенно ценю добросовестный подход: Вячеслав соблюдает технологию ремонта и рекомендации производителей. Например, при замене тормозных колодок выполняет необходимое обслуживание суппортов и направляющих — самостоятельно, без дополнительных просьб и напоминаний. Лишних работ не навязывает, при этом к каждой задаче относится внимательно и ответственно. Вячеслав — мастер, которому можно доверить свой автомобиль.'],
+['Машка Феоктистова','24 сентября','Хочется сказать большое спасибо Вячеславу В другом сервисе испортили машину, движок Вячеслав взялся исправить и сделал машину быстро качественно, по деньгам не дорого Ездит идеально теперь Жаль раньше не знала его Теперь только сюда и всем рекомендую)'],
+['Александр Викторович','29 сентября','Решил сделать антикоррозийную обработку автомобиля перед зимой. Остановился на частном мастере, и не ошибся. Лично увидел с какой дотошностью (отмывка) днища производилась работа. Все было очищено от грязи и удалена ржавчина, сушка и нанесение антикоррозийного материала. Доволен выполненной работой. Что по качеству наносимого материала, зима покажет, думаю, что с таким подходом к выполняемой работе, все будет на высшем уровне. Спасибо Вячеслав.'],
+['Егор Беляков','4 февраля','Хочу сказать огромное спасибо Вячеславу за проделанную работу 🙏 Отдавал машину на покраску — результат превзошёл все ожидания: цвет ровный,…'],
+['Светлана С.','14 февраля','Приехали по поводу ремонта машины.Нужно было вмятину у капота выпрямить и покрасить его.Также установить бампер и фару.Вячеслав сделал всё безупречно.Рекомендую этого мастера,как профессионала'],
+['Анна А.','8 марта','Спасибо большое Вячеславу! Мастер своего дела! Объём работы был приличный. Машину покрасили качественно и в срок. Вообще без претензий! Рекомендую!'],
+['Валерий Атмажар','5 февраля 2025','Вячеслав мастер своего дела, делал кап ремонт двигателя и полный окрас авто. Машина работает как швейцарские часики. По окрасу нареканий тоже нет, даже шагрень как заводская. Показывал…'],
+['Глеб М.','22 июня','Покраска выполнена в срок! Качество хорошее. Могу смело рекомендовать данного мастера.'],
+['никита балев','24 ноября 2025','Ребята гоняю свои машины только к нему по ремонту, красил тойоту рав4 завод нервно рурит в сторонке, и цены приемлемые, от души 💪💪💪'],
+['vladimir belousov','1 апреля 2025','В конце марта с.г. ремонтировал заднюю дверь с покраской. Кроме этого бонусом он сделал шлифовку нескольких царапин и выполнил работу раньше оговоренного срока. Я очень доволен его…'],
+['Игорь Агашков','14 марта 2025','Красил багажник на Киа Соренто. Качество работ на высоте,покрасил идеально. Бонусом приклеил значек Киа. Мастер с золотыми руками. Я не первый раз к нему обращаюсь. Всем советую!!!'],
+['сергей романов','24 сентября','Обслуживание на высоте. Качественно, добросовестно. Огромная благодарность, всё отлично! Всем рекомендую.'],
+['Дмитрий Васенькин','8 марта','Всё как договаривались. Сделали качественно и быстро.Рекомендуем.'],
+['ВИКТОР','12 апреля','Ремонтировали бампер . Теперь как новый. Всё качественно. Приятно сотрудничать.'],
+['Екатерина Ххх','15 октября 2025','Огромное спасибо, за антикор моей машинки, все идеально и быстро.']];
+const card=r=>`<article class="card"><div class="stars">★★★★★</div><p>${r[2]}</p>${r[2].endsWith('…')?'<a href="https://yandex.ru/maps/org/5430049936" target="_blank" rel="noopener"><small>Читать на Яндекс Картах</small></a>':''}<small>${r[0]}, ${r[1]}</small></article>`;
+$('top').innerHTML=R.slice(0,3).map(card).join('');$('rest').innerHTML=R.slice(3).map(card).join('');
+const toggle=o=>{$('more').classList.toggle('open',o);$('close').classList.toggle('show',o);$('open').hidden=o;$('open').setAttribute('aria-expanded',o);if(!o)$('reviews').scrollIntoView({behavior:'smooth'})};
+$('open').onclick=()=>toggle(true);$('close').onclick=()=>toggle(false);
+
+let p=0;const t=setInterval(()=>{p=Math.min(100,p+2);$('pc').textContent=p+'%';$('arc').style.strokeDashoffset=100-p;$('needle').setAttribute('transform',`rotate(${-119+p*2.38} 100 91)`);if(p==100){clearInterval(t);setTimeout(()=>$('load').classList.add('done'),300)}},30);
+
+const spot=(el,e)=>{const b=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-b.left+'px');el.style.setProperty('--y',e.clientY-b.top+'px')};
+document.querySelectorAll('.srv').forEach(c=>c.onpointermove=e=>spot(c,e));
+$('lamp').onpointermove=$('lamp').onpointerdown=e=>spot($('lamp'),e);
+const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const scroll=()=>{const b=$('road').getBoundingClientRect(),y=innerHeight*.65;$('fill').style.height=Math.max(0,Math.min(b.height,y-b.top))+'px';document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.getBoundingClientRect().top<y))};
+addEventListener('scroll',scroll,{passive:true});scroll();
+</script>
+</body>
+</html>
